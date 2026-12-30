@@ -2,6 +2,8 @@
 
 A painter has 25 quotes and no answers. This sends at most three follow-ups, sorts the replies with AI, and drafts each answer. The owner approves everything. **The company and its customers are invented, and nothing is really sent.**
 
+**Try it:** https://quote-follow-up-beta.vercel.app
+
 Next.js 16, TypeScript, Tailwind, Postgres 17. The AI is swappable: an open model on Groq, or Claude.
 
 ## Run it
