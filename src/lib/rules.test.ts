@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, consentEnds, dueStep, hasBlank, mayMessage, saysStop, strangeNumbers, type Status } from './rules'
+import { addDays, consentEnds, dueStep, hasBlank, isFrench, mayMessage, saysStop, strangeNumbers, type Status } from './rules'
 
 const quote = (over: Partial<{ status: Status; requestedOn: string; steps: number }> = {}) => ({ status: 'open' as Status, requestedOn: '2026-10-01', steps: 0, ...over })
 
@@ -25,7 +25,7 @@ describe('who gets a message', () => {
 })
 
 describe('stop', () => {
-  it.each(['STOP', 'stop.', 'Please stop', 'Unsubscribe', 'ARRÊT', 'take me off your list', "Don't text me again", 'Quit messaging me'])('obeys "%s"', (t) => expect(saysStop(t)).toBe(true))
+  it.each(['STOP', 'stop.', 'Please stop', 'Unsubscribe', 'ARRÊT', 'take me off your list', "Don't text me again", 'Quit messaging me', 'How did you get this number, leave me alone'])('obeys "%s"', (t) => expect(saysStop(t)).toBe(true))
   it.each(['Can you stop by on Tuesday?', 'Does the price include the bus stop side?', 'We had to stop, money is tight'])('does not trip on "%s"', (t) => expect(saysStop(t)).toBe(false))
 })
 
@@ -34,6 +34,8 @@ describe('drafts', () => {
     expect(strangeNumbers('I can do it for $2,100', '$2,400 for two coats')).toEqual(['2100'])
     expect(strangeNumbers('The $2,400.00 covers 2 rooms', 'price 2400, 2 rooms')).toEqual([])
   })
+  it.each(['Non merci', "C'est bon pour moi, on commence quand?", 'pas maintenant, peut-être cet été', "On accepte. Merci d'avoir relancé!", 'Laissez-moi tranquille, merci'])('knows "%s" is French', (t) => expect(isFrench(t)).toBe(true))
+  it.each(['Sounds good, merci!', 'Is the paint safe for cats', 'pour it on, no rush', 'Can Ben do it?'])('knows "%s" is not', (t) => expect(isFrench(t)).toBe(false))
   it('reads French prices', () => {
     expect(strangeNumbers('Il coûte 2 400 $', 'price 2400')).toEqual([])
     expect(strangeNumbers('Il coûte 2 100 $', 'price 2400')).toEqual(['2100'])

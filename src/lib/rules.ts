@@ -46,7 +46,14 @@ export function nextMessageDay(steps: number): number | null {
 export function saysStop(text: string) {
   const plain = text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim()
   return /^(please )?(stop|unsubscribe|arret|arretez|desabonner|desabonnement)( please| thanks| thank you| merci)?$/.test(plain)
-    || /\b(unsubscribe|remove me|take me off|(stop|quit) (texting|messaging|emailing|contacting)|(don t|dont|do not) (text|message|email|contact) me)\b/.test(plain)
+    || /\b(unsubscribe|remove me|take me off|leave me alone|lose my number|(stop|quit) (texting|messaging|emailing|contacting)|(don t|dont|do not) (text|message|email|contact) me)\b/.test(plain)
+}
+
+/** Two different everyday French words are enough. Code tells the free AI the language, because it sometimes missed it. */
+export function isFrench(text: string) {
+  const words = text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().match(/[a-z]+/g) ?? []
+  const french = /^(je|tu|vous|nous|est|et|les|une|des|du|pas|non|oui|merci|bonjour|moi|mais|trop|cher|pour|avec|quand|que|quelle?|avez|pouvez|cet|cette|ete|etre|avoir|maintenant|combien|plafond|peinture)$/
+  return new Set(words.filter((w) => french.test(w))).size >= 2
 }
 
 /** Every number in a draft (2400, 2,400 or the French 2 400) must already be in the quote or in the customer's own words. Returns the ones that aren't. */

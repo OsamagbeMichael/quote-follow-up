@@ -49,6 +49,16 @@ For the draft:
 <!-- 9. Answer format -->
 Return the fields kind (${KINDS.join(', ')}), why (under 10 words, for ${business.owner}), draft, facts and missing.`
 
+/** Extra care for the free open model. Testing showed it claimed insurance, mixed up prices and missed an angry stop. */
+export const openModelNotes = `
+
+<!-- Check your answer before you return it -->
+- Facts: insurance, licences, warranties, references, brands, start dates and discounts are never in your knowledge. Unless a numbered line says it, don't say yes or no to it. Write a full sentence with ${BLANK} where the answer goes, like "On insurance: ${BLANK}."
+- Prices: never add or subtract prices to make a new offer. Something a line calls "not included" is not in the price, so never offer to remove it to save money.
+- If they are annoyed at being contacted, or never want to hear from you, the kind is stop, even when they also ask something.
+- For a yes that asks when, thank them and write ${BLANK} for the date.
+- Never mention line numbers in the draft.`
+
 type Turn = { from: 'owner' | 'customer'; body: string }
 export type SortInput = { job: string; price: number; lines: string[]; history: Turn[]; reply: string }
 

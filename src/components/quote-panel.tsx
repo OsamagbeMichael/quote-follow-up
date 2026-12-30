@@ -131,7 +131,7 @@ function AsCustomer({ quote }: { quote: Quote }) {
         <span className="font-semibold">Reply as {firstName(quote.name)}</span>
         <input className="field mt-1.5 min-h-12" maxLength={300} value={text} onChange={(e) => setText(e.target.value)} />
       </label>
-      <p className="mt-1.5 text-soft">Claude reads this, so leave out anything private.</p>
+      <p className="mt-1.5 text-soft">An AI reads this, so leave out anything private.</p>
       <button disabled={busy} className="btn btn-quiet mt-3">Send as {firstName(quote.name)}</button>
       {error}
     </form>

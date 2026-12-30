@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os'
 import Anthropic from '@anthropic-ai/sdk'
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
 import { z } from 'zod'
-import { systemPrompt, userPrompt, type SortInput } from './prompt.ts'
-import { KINDS, saysStop, strangeNumbers, type Kind } from './rules.ts'
+import { openModelNotes, systemPrompt, userPrompt, type SortInput } from './prompt.ts'
+import { isFrench, KINDS, saysStop, strangeNumbers, type Kind } from './rules.ts'
 
 export const answerSchema = z.object({
   kind: z.enum(KINDS),
@@ -20,13 +20,17 @@ export type Sorted = { kind: Kind; sortedBy: 'rule' | 'ai'; why: string; draft: 
 export class AiError extends Error {}
 
 /** One reply in, one checked answer out. Code decides a plain stop, and code checks whatever the AI wrote. */
-export async function sortReply(input: SortInput, ask: (question: string) => Promise<Answer> = askClaude): Promise<Sorted> {
+export async function sortReply(input: SortInput, ask: (question: string) => Promise<Answer> = askAi): Promise<Sorted> {
   if (saysStop(input.reply)) return { kind: 'stop', sortedBy: 'rule', why: 'Asked for no more messages', draft: null, facts: [], warning: null }
   return check(await ask(userPrompt(input)), input)
 }
 
-export const askClaude = (question: string) =>
-  process.env.AI_RUNNER === 'claude-code' && process.env.NODE_ENV !== 'production' ? claudeCode(question) : api(question)
+/** AI_RUNNER picks who answers. The prompt, the answer's shape and the checks stay the same. */
+export function askAi(question: string): Promise<Answer> {
+  if (process.env.AI_RUNNER === 'groq') return groq(question)
+  if (process.env.AI_RUNNER === 'claude-code' && process.env.NODE_ENV !== 'production') return claudeCode(question)
+  return api(question)
+}
 
 export function check(answer: Answer, { job, price, lines, reply, history }: SortInput): Sorted {
   const draft = answer.kind === 'stop' ? null : answer.draft?.trim() || null
@@ -39,6 +43,48 @@ export function check(answer: Answer, { job, price, lines, reply, history }: Sor
     draft,
     facts: [...new Set(answer.facts)].filter((n) => n >= 1 && n <= lines.length),
     warning: strange.length ? `Check this: ${strange.join(', ')} is not in the quote.` : (answer.missing ? `Fill in: ${answer.missing.slice(0, 300)}` : null),
+  }
+}
+
+const replyIn = (question: string) => question.split('<reply>').at(-1)!.split('</reply>')[0]
+
+// Groq's strict mode takes a smaller set of schema words than zod writes.
+const groqSchema = z.toJSONSchema(answerSchema, {
+  target: 'draft-7',
+  override: ({ jsonSchema }) => { delete jsonSchema.minimum; delete jsonSchema.maximum },
+})
+delete groqSchema.$schema
+
+/** An open model on Groq's free plan: about 10 questions a minute, so wait once if it says it is busy. */
+async function groq(user: string, retry = true): Promise<Answer> {
+  let response: Response
+  try {
+    response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        model: process.env.AI_MODEL || 'openai/gpt-oss-120b',
+        messages: [{ role: 'system', content: systemPrompt + openModelNotes }, { role: 'user', content: user + (isFrench(replyIn(user)) ? '\n\nThe customer wrote in French. Write the draft in French.' : '') }],
+        reasoning_effort: 'medium',
+        max_completion_tokens: 2500,
+        response_format: { type: 'json_schema', json_schema: { name: 'sorted_reply', strict: true, schema: groqSchema } },
+      }),
+      signal: AbortSignal.timeout(30_000),
+    })
+  } catch {
+    throw new AiError('Groq could not be reached')
+  }
+  const wait = Number(response.headers.get('retry-after'))
+  if (response.status === 429 && retry && wait > 0 && wait <= 20) {
+    await new Promise((done) => setTimeout(done, wait * 1000))
+    return groq(user, false)
+  }
+  const reply = await response.json().catch(() => null)
+  if (!response.ok) throw new AiError(`Groq failed (${response.status}): ${String(reply?.error?.message ?? 'no reason given').slice(0, 300)}`)
+  try {
+    return answerSchema.parse(JSON.parse(reply.choices[0].message.content))
+  } catch {
+    throw new AiError(`Groq gave no usable answer (${reply?.choices?.[0]?.finish_reason})`)
   }
 }
 

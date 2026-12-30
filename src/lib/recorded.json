@@ -1,0 +1,158 @@
+{
+  "ad8df6f0c11941bcd6775490a87038b0d428af7ce28f7beb1181ddb6fd01af05": {
+    "kind": "question",
+    "why": "Asks if ceiling is included; undecided",
+    "draft": "No, the ceiling isn't included in the $2,400. Adding it costs $450. Want me to add it?",
+    "facts": [
+      4
+    ],
+    "missing": null
+  },
+  "695c2ff1d070d323789ec5664b112cfc837989532703de395fe1b1a5fe79deda": {
+    "kind": "yes",
+    "why": "Wants the job with the ceiling added",
+    "draft": "Thanks Dana, I'll add the ceiling for $450, so $2,850 total. The job takes 3 days. What days work best for you?",
+    "facts": [
+      4,
+      5
+    ],
+    "missing": null
+  },
+  "71b4126e4b875708b96eb0d57fa2260994e8881d604c94329639ad1efc7a126a": {
+    "kind": "yes",
+    "why": "Wants the work, asks start date",
+    "draft": "Thanks Marc, glad to have you on. I can start ___. It takes 2 days.",
+    "facts": [
+      4
+    ],
+    "missing": "Sam's earliest start date for the hallway"
+  },
+  "dd818e9d92d7204e55ff34205ca58764045bc0c027e6c97923e4bc628d8c2a1d": {
+    "kind": "price",
+    "why": "Price too high; has a $3,200 competing quote",
+    "draft": "I understand. One option is painting two bedrooms now for $2,850, and the work includes filling and sanding small holes, covering floors and furniture, and painting trim and doors. For the full three bedrooms, I'd have to look at ___.",
+    "facts": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "missing": "Whether Sam can adjust the $4,100 price for three bedrooms"
+  },
+  "6bcce0fffff75865d197a3604c4a59235780d584b561fd79493261a56c19288a": {
+    "kind": "question",
+    "why": "Asks if kitchen is usable during work, has kids",
+    "draft": "The job takes 7 days, and the doors are removed, sanded and sprayed. As for using the kitchen in that time, ___.",
+    "facts": [
+      1,
+      4
+    ],
+    "missing": "Whether the kitchen is usable during the 7 days, and where spraying happens"
+  },
+  "8b962cc16a9dc5444fc0eed5cb9a0f092c6d36a1a06470be7cec0d1dacf0a621": {
+    "kind": "yes",
+    "why": "Accepts quote, asks about doing it on a Monday",
+    "draft": "Merci Lucie, content que ça vous convienne. Pour un lundi, je peux le faire le ___. Le travail prend 1 jour.",
+    "facts": [
+      4
+    ],
+    "missing": "Which Monday date Sam can do the job"
+  },
+  "56549a64271eca386bdf4ce104555ddb231751fc51696691a3e967369f292e1f": {
+    "kind": "no",
+    "why": "Hired his brother-in-law instead",
+    "draft": "Thanks for letting me know, Greg. Hope the basement turns out great.",
+    "facts": [],
+    "missing": null
+  },
+  "f5d18ccce76689da68869086c4792a7755cf00a529f64c7ebeaeecdc4a5ff70e": {
+    "kind": "later",
+    "why": "Not now, asks to be contacted in April",
+    "draft": "That's no problem, Helen. I'll check back with you in April.",
+    "facts": [],
+    "missing": null
+  },
+  "7170d11f681020e8bb6cbdd48ccc22ac232df518fa0f65de73d678f977975fa6": {
+    "kind": "question",
+    "why": "Asks paint brand and newborn safety; undecided",
+    "draft": "It's a low-odour paint, but the brand is ___ and whether it's safe for a newborn is ___. The job takes 2 days, so it can fit before your due date.",
+    "facts": [
+      4,
+      5
+    ],
+    "missing": "Paint brand, and what to say about newborn safety"
+  },
+  "34a48996691c2f75b288164de6e3b3b544a1f4708a84e28836db2da53b444856": {
+    "kind": "price",
+    "why": "Asks for $1,500 instead of $1,725",
+    "draft": "Thanks for being upfront, Ben. On $1,500, ___. The $1,725 covers two coats, hole filling and sanding, floors and furniture covered, and the tall ladder and platform.",
+    "facts": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "missing": "Whether Sam accepts $1,500, or a counter price or reduced scope"
+  },
+  "a8e85a6b6a71841230d4310a1751106ec8aae61ecca05f383c11fb97c72a5e60": {
+    "kind": "yes",
+    "why": "Ruth wants to go ahead, weekdays preferred",
+    "draft": "Thanks Ruth, I'll plan on weekdays. The job takes 8 days, and I can start on ___. Does that work with you working upstairs?",
+    "facts": [
+      5
+    ],
+    "missing": "Start date Sam can offer"
+  },
+  "4e0ab2ec35cda16b9c4688df47d95a5b351e89e31a8af99748913d7364a20805": {
+    "kind": "question",
+    "why": "Doesn't know who Sam is",
+    "draft": "It's Sam from Dry by Friday Painting. I sent you a $1,300 quote for staining your fence, two coats of solid stain, 80 feet, both sides.",
+    "facts": [
+      1,
+      2
+    ],
+    "missing": null
+  },
+  "9719925adc48f6d2e9fee304e2cd4636e816ca80871252f9fa3d9f24bd7b5124": {
+    "kind": "no",
+    "why": "Sold the house, no longer needs the work",
+    "draft": "No problem, thanks for letting me know. Congratulations on the sale.",
+    "facts": [],
+    "missing": null
+  },
+  "1ec5db1d0fe560cf251307e1f15face004ed0343102954a22ce2fea280db1e34": {
+    "kind": "yes",
+    "why": "Yes if finished before Feb 20",
+    "draft": "Thanks Amir. The job takes 4 days, and for finishing before Feb 20 I can start on ___.",
+    "facts": [
+      5
+    ],
+    "missing": "Start date Sam can offer so work finishes before Feb 20"
+  },
+  "24bc7e275c70457e336a7e44d60404ee4be8bea29640ae45f774a10ae8880bdb": {
+    "kind": "yes",
+    "why": "Wants porch done in first dry week",
+    "draft": "Thanks Sheila, I'll put you on the list. The job needs a dry week above 10 degrees, so I'll be in touch when the weather looks right. Your start date is ___.",
+    "facts": [
+      3
+    ],
+    "missing": "Whether Sam can confirm a start date or how he'll notify her"
+  },
+  "377234e55fbdcbb26b04b2d6902903218d78193219fcde93d061001a5c57358c": {
+    "kind": "yes",
+    "why": "Wants to book; asks about splitting payment",
+    "draft": "Thanks Kwame, glad to do it. On paying half up front and half at the end, ___. Work is done at night, 7 pm to 5 am, and takes 3 nights, so what start date works for you?",
+    "facts": [
+      4,
+      5
+    ],
+    "missing": "Whether Sam accepts half up front, half at the end"
+  },
+  "94394c8d4a1f374ef344ca0f285e7be6d4ad89a85ffa0144971f26736d7adaff": {
+    "kind": "no",
+    "why": "She painted the room herself",
+    "draft": "Thanks for letting me know, Irene. Enjoy the new guest room.",
+    "facts": [],
+    "missing": null
+  }
+}
