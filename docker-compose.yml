@@ -1,0 +1,16 @@
+# Local Postgres. Data lives in the named volume, so it survives restarts.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: quote-follow-up-db
+    environment:
+      POSTGRES_USER: quotes
+      POSTGRES_PASSWORD: quotes_local_only
+      POSTGRES_DB: quotes
+    ports:
+      - "127.0.0.1:5442:5432"
+    volumes:
+      - quote-data:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro  # runs once, on an empty database
+volumes:
+  quote-data:

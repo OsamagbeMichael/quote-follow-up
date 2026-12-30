@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* A wall of paint chips. Everything is primer until a customer answers; colour always means an answer. */
+@theme {
+  --color-wall: #eef0f1;
+  --color-card: #ffffff;
+  --color-ink: #1d2326;
+  --color-soft: #566066;
+  --color-primer: #cdd2d4;
+  --color-yes: #28794f;
+  --color-talking: #f0b429;
+  --color-later: #6fa8d6;
+  --color-no: #b34a33;
+  --color-stopped: #343b3f;
+  --font-sans: var(--font-familjen), system-ui, sans-serif;
+}
+
+body { background: var(--color-wall); color: var(--color-ink); }
+button, select, input, textarea { font: inherit; }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1360px] px-4 sm:px-8; }
+  .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md px-5 font-semibold disabled:cursor-default disabled:opacity-60; }
+  .btn-main { @apply bg-ink text-white hover:bg-black; }
+  .btn-quiet { @apply bg-ink/8 hover:bg-ink/14; }
+  .field { @apply w-full rounded-md border border-ink/45 bg-white px-3 py-2.5; }
+}
+
+/* The paint rolls down over the primer. */
+.paint { clip-path: inset(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .paint { animation: roll 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+}
+@keyframes roll { from { clip-path: inset(0 0 100% 0); } }
