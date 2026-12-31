@@ -29,6 +29,7 @@ function Start() {
         <StartButton label="Chase 25 quotes" main />
         <div className="mt-4 md:mt-0">
           <p className="text-2xl leading-tight font-bold text-balance md:text-[max(1rem,2.05vw)]">25 people have a price from {business.owner}. Nobody has answered.</p>
+          <p className="text-2xl leading-tight font-bold text-balance md:text-[max(1rem,2.05vw)]">An AI drafts the follow-ups. You approve them.</p>
           <p className="mt-1.5 font-bold md:text-[max(0.9rem,1.15vw)]">This is a demo business I created. The system is real. Try it.</p>
         </div>
       </Poster>
