@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import { Familjen_Grotesk } from 'next/font/google'
+import { Familjen_Grotesk, Modak } from 'next/font/google'
 import './globals.css'
 
 const familjen = Familjen_Grotesk({ subsets: ['latin', 'latin-ext'], variable: '--font-familjen' })
+const modak = Modak({ subsets: ['latin', 'latin-ext'], weight: '400', variable: '--font-modak' })
 
 export const metadata: Metadata = {
   title: 'Dry by Friday Painting: quote follow-up demo',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-CA" className={familjen.variable}>
+    <html lang="en-CA" className={`${familjen.variable} ${modak.variable}`}>
       <body>{children}</body>
     </html>
   )

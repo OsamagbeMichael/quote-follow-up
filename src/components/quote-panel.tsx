@@ -15,7 +15,7 @@ type Props = { quote: Quote; left: number | null; failed: number[]; retry: (id: 
 export function QuotePanel({ quote, left, failed, retry }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const opened = left === null
-  // On a phone the wall sits below this panel, so a tapped chip has to bring you up here.
+  // On a phone the wall sits below this panel, so a tapped patch has to bring you up here.
   useEffect(() => {
     if (opened && matchMedia('(max-width: 1023px)').matches) box.current?.scrollIntoView()
   }, [opened])
@@ -24,9 +24,9 @@ export function QuotePanel({ quote, left, failed, retry }: Props) {
   const nextOn = quote.status === 'open' && !quote.tooOld ? nextMessageDay(quote.sent.filter((s) => s.step).length) : null
 
   return (
-    <div ref={box} className="scroll-mt-3 rounded-md bg-card p-5 sm:p-6">
+    <div ref={box} className="card scroll-mt-3 rounded-2xl p-5 sm:p-7">
       <div className="flex items-start justify-between gap-4">
-        <h2 className="text-2xl font-bold">{quote.name}</h2>
+        <h2 className="title text-4xl">{quote.name}</h2>
         {left === null
           ? <Link href="/" scroll={false} className="grid min-h-11 place-items-center font-semibold underline underline-offset-4">Back to today</Link>
           : <p className="pt-1.5 text-soft">{left} to answer</p>}
@@ -39,7 +39,7 @@ export function QuotePanel({ quote, left, failed, retry }: Props) {
       {talk.length > 0 && (
         <ul className="mt-5 grid gap-2.5">
           {talk.map((m) => (
-            <li key={`${m.mine}${m.id}`} className={`max-w-[88%] rounded-lg px-3.5 py-2.5 whitespace-pre-line ${m.mine ? 'justify-self-end bg-ink text-white' : 'justify-self-start bg-wall'}`}>
+            <li key={`${m.mine}${m.id}`} className={`max-w-[88%] rounded-2xl px-4 py-3 whitespace-pre-line ${m.mine ? 'justify-self-end bg-ink text-white' : 'justify-self-start bg-pink'}`}>
               <span className="sr-only">{m.mine ? 'You' : quote.name}, day {m.day}: </span>{m.body.replace(footer, '').trim()}
             </li>
           ))}
@@ -67,7 +67,7 @@ function useAct() {
     setError(result.error ?? '')
     if (!result.error) done?.()
   })
-  return { busy, act, error: error && <p role="alert" className="mt-3 font-semibold text-no">{error}</p> }
+  return { busy, act, error: error && <p role="alert" className="mt-3 font-bold text-error">{error}</p> }
 }
 
 function KindPicker({ reply, act, busy }: { reply: Reply; act: ReturnType<typeof useAct>['act']; busy: boolean }) {
@@ -99,7 +99,7 @@ function Answer({ reply }: { reply: Reply }) {
             if (at >= 0) e.target.setSelectionRange(at, at + BLANK.length)
           }} />
       </label>
-      {reply.warning && <p className="mt-2 rounded-md bg-talking/30 px-3 py-2">{reply.warning}</p>}
+      {reply.warning && <p className="mt-2 rounded-md bg-wet/60 px-3 py-2">{reply.warning}</p>}
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" disabled={busy} className="btn btn-main" onClick={() => act(() => approveAnswer(reply.id, text), toToday)}>Approve answer</button>
         <button type="button" disabled={busy} className="btn btn-quiet" onClick={() => act(() => closeReply(reply.id), toToday)}>No answer needed</button>

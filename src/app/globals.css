@@ -1,35 +1,75 @@
 @import "tailwindcss";
 
-/* A wall of paint chips. Everything is primer until a customer answers; colour always means an answer. */
+/* A cobalt wall waiting for paint. A patch stays taped off until a customer answers; paint always means an answer. */
 @theme {
-  --color-wall: #eef0f1;
-  --color-card: #ffffff;
-  --color-ink: #1d2326;
-  --color-soft: #566066;
-  --color-primer: #cdd2d4;
-  --color-yes: #28794f;
-  --color-talking: #f0b429;
-  --color-later: #6fa8d6;
-  --color-no: #b34a33;
-  --color-stopped: #343b3f;
+  --color-wall: #2438e8;
+  --color-tape: #1b2bc4;
+  --color-card: #fffaf0;
+  --color-ink: #10164f;
+  --color-soft: #474c7c;
+  --color-wet: #ffe14a;
+  --color-pink: #ff9fc2;
+  --color-yes: #ffe14a;
+  --color-talking: #ff9fc2;
+  --color-later: #a9c1ff;
+  --color-no: #ff7350;
+  --color-stopped: #10164f;
+  --color-error: #a8260a;
   --font-sans: var(--font-familjen), system-ui, sans-serif;
+  --font-display: var(--font-modak), system-ui, sans-serif;
 }
 
-body { background: var(--color-wall); color: var(--color-ink); }
-button, select, input, textarea { font: inherit; }
-:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+html { background: var(--color-wall); }
+body { background: var(--color-wall); color: #fff; font-size: 1.0625rem; }
+@layer base { button, select, input, textarea { font: inherit; } }
+:focus-visible { outline: 3px solid var(--color-wet); outline-offset: 3px; }
+.card :focus-visible, .pink :focus-visible { outline-color: var(--color-ink); }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-[1360px] px-4 sm:px-8; }
-  .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md px-5 font-semibold disabled:cursor-default disabled:opacity-60; }
-  .btn-main { @apply bg-ink text-white hover:bg-black; }
-  .btn-quiet { @apply bg-ink/8 hover:bg-ink/14; }
-  .field { @apply w-full rounded-md border border-ink/45 bg-white px-3 py-2.5; }
+  .wrap { @apply mx-auto w-full max-w-[1500px] px-4 sm:px-8; }
+  .title { font-family: var(--font-display); font-weight: 400; line-height: 0.92; text-wrap: balance; }
+  .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-lg px-6 text-lg font-bold disabled:cursor-default disabled:opacity-60; }
+  .btn-main { @apply bg-wet text-ink hover:bg-[#fff0a0]; }
+  .btn-quiet { @apply bg-white/18 hover:bg-white/28; }
+  .card { @apply bg-card text-ink; }
+  .card .btn-main { @apply bg-ink text-wet hover:bg-wall; }
+  .card .btn-quiet { @apply bg-ink/10 hover:bg-ink/18; }
+  .field { @apply w-full rounded-lg border-2 border-ink/60 bg-white px-3 py-2.5 text-ink; }
 }
 
-/* The paint rolls down over the primer. */
-.paint { clip-path: inset(0); }
-@media (prefers-reduced-motion: no-preference) {
-  .paint { animation: roll 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+/* The poster keeps its shape: as tall as the screen when that fits, never so short that the words touch the button. */
+.poster { position: relative; overflow: hidden; }
+.poster-art { position: relative; }
+.poster-words { position: relative; padding: 0.25rem 1rem 1.75rem; }
+.wet { clip-path: inset(0 27.8% 0 0); }
+.drip { transform-origin: 0 0; }
+@media (min-width: 48rem) {
+  .poster { height: max(min(100svh, 62.5vw), 55vw); }
+  .poster-art { position: absolute; inset: 0; }
+  .poster-words { position: absolute; left: 2.6vw; top: 48.8vw; padding: 0; display: flex; align-items: center; gap: 2.2vw; }
 }
-@keyframes roll { from { clip-path: inset(0 0 100% 0); } }
+@media (max-width: 47.99rem) { .wet { clip-path: inset(0 32% 0 0); } }
+
+/* A patch of wall. */
+.patch { position: relative; border-radius: 26px 16px 22px 12px / 14px 24px 12px 22px; }
+.patch:nth-child(3n + 1) { border-radius: 14px 24px 12px 26px / 22px 12px 26px 14px; }
+.taped { border: 2.5px dashed #7f8cff; background: var(--color-tape); }
+.paint { position: absolute; inset: 0; border-radius: inherit; background: var(--dye); }
+.paint::before, .paint::after { content: ""; position: absolute; top: 80%; width: 11px; border-radius: 9px; background: var(--dye); transform-origin: 0 0; }
+.paint::before { left: 16%; height: calc(20% + 13px); }
+.paint::after { left: 62%; height: calc(20% + 7px); width: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wet { animation: cover 2.1s 0.2s cubic-bezier(0.5, 0, 0.2, 1) backwards; transition: clip-path 0.9s cubic-bezier(0.5, 0, 0.2, 1); }
+  .roll { animation: push 2.1s 0.2s cubic-bezier(0.5, 0, 0.2, 1) backwards; transition: transform 0.9s cubic-bezier(0.5, 0, 0.2, 1); }
+  .drip { animation: run 2.4s 1.5s cubic-bezier(0.3, 0, 0.3, 1) backwards; }
+  /* Pointing at the button finishes the word. */
+  .poster:has(.btn:hover) .wet, .poster:has(.btn:disabled) .wet { clip-path: inset(0); }
+  .poster:has(.btn:hover) .roll, .poster:has(.btn:disabled) .roll { transform: translateX(27.8%); }
+  .paint { animation: brush 0.6s cubic-bezier(0.4, 0.4, 0.2, 1) backwards; }
+  .paint::before, .paint::after { animation: run 1.5s 0.45s cubic-bezier(0.3, 0, 0.3, 1) backwards; }
+}
+@keyframes cover { from { clip-path: inset(0 100% 0 0); } }
+@keyframes push { from { transform: translateX(-85%); } }
+@keyframes run { from { transform: scaleY(0.15); } }
+@keyframes brush { from { clip-path: inset(0 100% -20px 0); } to { clip-path: inset(0 0 -20px 0); } }

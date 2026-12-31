@@ -15,6 +15,7 @@ const waiting = (q: Quote) => q.replies.some((r) => !r.handled)
 
 export function Board({ desk, selected }: { desk: Desk; selected: number | null }) {
   const { failed, retry } = useSorting(desk)
+  useEffect(() => { if (desk.day === 1 && selected === null) scrollTo(0, 0) }, []) // eslint-disable-line react-hooks/exhaustive-deps -- only when the board first opens
   const { quotes } = desk
   const picked = quotes.find((q) => q.id === selected)
   // sorted replies first, so the owner never waits on the AI
@@ -24,12 +25,12 @@ export function Board({ desk, selected }: { desk: Desk; selected: number | null 
   const won = quotes.filter((q) => q.status === 'yes').reduce((sum, q) => sum + q.price, 0)
 
   return (
-    <main className="wrap pt-6 lg:pt-8">
+    <main className="wrap pt-5 lg:pt-6">
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>
-          <p className="text-soft">{business.name}, day {desk.day}</p>
-          <h1 className="text-4xl leading-tight font-bold tracking-tight sm:text-5xl">{answered} of {quotes.length} quotes have an answer</h1>
-          <p className="mt-1 text-lg">Quotes worth {dollars(won)} said yes</p>
+          <p className="font-bold">{business.name}, day {desk.day}</p>
+          <h1 className="title mt-2 text-5xl text-wet sm:text-7xl">{answered} of {quotes.length} quotes have an answer</h1>
+          <p className="mt-2 text-xl">Quotes worth {dollars(won)} said yes</p>
         </div>
         <StartButton label="Start again" />
       </header>
@@ -101,8 +102,8 @@ function Today({ desk }: { desk: Desk }) {
   )
 
   return (
-    <div className="rounded-md bg-card p-5 sm:p-6">
-      <h2 className="text-2xl font-bold">
+    <div className="card rounded-2xl p-5 sm:p-7">
+      <h2 className="title text-4xl">
         {due.length ? `${due.length} follow-up${due.length > 1 ? 's' : ''} to approve` : next ? `Day ${desk.day} is done` : 'The follow-ups are finished'}
       </h2>
       {due.length > 0 && (
@@ -122,8 +123,8 @@ function Today({ desk }: { desk: Desk }) {
           <p className="mt-3 text-soft">Every message ends with: {footer}</p>
         </>
       )}
-      {due.length === 0 && next && <p className="mt-2">Nobody is waiting for you. Pick a chip to read that conversation.</p>}
-      {due.length === 0 && !next && <p className="mt-2">Nobody gets a fourth message. Pick a chip to read that conversation.</p>}
+      {due.length === 0 && next && <p className="mt-2">Nobody is waiting for you. Pick a patch to read that conversation.</p>}
+      {due.length === 0 && !next && <p className="mt-2">Nobody gets a fourth message. Pick a patch to read that conversation.</p>}
       {tooOld.length > 0 && <p className="mt-3 text-soft">Not messaged: {tooOld.map((q) => q.name).join(', ')}. They asked for a quote more than six months ago.</p>}
       <div className="mt-5 flex flex-wrap gap-3">
         {due.length > 0 && (
@@ -133,7 +134,7 @@ function Today({ desk }: { desk: Desk }) {
         )}
         {(!due.length || left.length > 0) && nextButton}
       </div>
-      {error && <p role="alert" className="mt-3 font-semibold text-no">{error}</p>}
+      {error && <p role="alert" className="mt-3 font-bold text-error">{error}</p>}
     </div>
   )
 }
